@@ -51,6 +51,22 @@ function initializeApp() {
   let flashCount = 0;
   let flashInterval = null;
 
+  // --- Elon Musk & Space Quotes Data ---
+  const SPACE_QUOTES = [
+    "\"When something is important enough, you do it even if the odds are not in your favor.\"",
+    "\"I would like to die on Mars. Just not on impact.\"",
+    "\"Failure is an option here. If things are not failing, you are not innovating enough.\"",
+    "\"I think fundamentally the future is vastly more exciting if we're a spacefaring civilization and a multiplanet species.\"",
+    "\"Earth is the cradle of humanity, but you cannot stay in the cradle forever.\"",
+    "\"Rockets are cool. There's no getting around that.\"",
+    "\"For us to have a future that's exciting and inspiring, it has to be one where we're a space-bearing civilization.\"",
+    "\"Honestly, if I never go to space, that will be okay. The point is to maximize the probable life span of humanity.\"",
+    "\"Expand the scope and scale of human consciousness to understand what questions to ask.\"",
+    "\"Persistence is very important. You should not give up unless you are forced to give up.\""
+  ];
+
+  let quoteInterval = null;
+
   // --- Initial Setup ---
   initSettings();
   loadLogs();
@@ -622,21 +638,7 @@ function initializeApp() {
     }, 4000);
   }
 
-  // --- Elon Musk & Space Quotes ---
-  const SPACE_QUOTES = [
-    "\"When something is important enough, you do it even if the odds are not in your favor.\"",
-    "\"I would like to die on Mars. Just not on impact.\"",
-    "\"Failure is an option here. If things are not failing, you are not innovating enough.\"",
-    "\"I think fundamentally the future is vastly more exciting if we're a spacefaring civilization and a multiplanet species.\"",
-    "\"Earth is the cradle of humanity, but you cannot stay in the cradle forever.\"",
-    "\"Rockets are cool. There's no getting around that.\"",
-    "\"For us to have a future that's exciting and inspiring, it has to be one where we're a space-bearing civilization.\"",
-    "\"Honestly, if I never go to space, that will be okay. The point is to maximize the probable life span of humanity.\"",
-    "\"Expand the scope and scale of human consciousness to understand what questions to ask.\"",
-    "\"Persistence is very important. You should not give up unless you are forced to give up.\""
-  ];
 
-  let quoteInterval = null;
 
   function initSpaceQuotes() {
     rotateQuote();
