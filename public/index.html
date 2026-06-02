@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Big Timer | Notion Study Tracker</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Space Starfield Background -->
+  <div class="starfield">
+    <div class="stars-1"></div>
+    <div class="stars-2"></div>
+  </div>
+
+  <div class="app-container">
+    
+    <!-- Top Header -->
+    <header>
+      <h1>BIG<span>TIMER</span></h1>
+      <div class="header-actions">
+        <button id="settingsBtn" class="btn btn-secondary btn-icon" title="Integration Settings">
+          <!-- Settings Icon SVG -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+        <button id="fullscreenBtn" class="btn btn-secondary btn-icon" title="Toggle Fullscreen">
+          <!-- Fullscreen Icon SVG -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Sidebar controls and Logs -->
+    <aside class="sidebar">
+      
+      <!-- Timer Configuration Panel -->
+      <section class="glass-panel setup-panel" id="configPanel">
+        <h2>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          Study Session
+        </h2>
+        
+        <!-- Mode Tabs -->
+        <div class="tab-nav">
+          <button id="tabCountdown" class="tab-btn active">Countdown</button>
+          <button id="tabStopwatch" class="tab-btn">Stopwatch</button>
+        </div>
+
+        <div class="form-group" id="groupSubject">
+          <label for="subjectSelect">Subject / Topic</label>
+          <select id="subjectSelect" class="form-control">
+            <option value="Coding">Coding 💻</option>
+            <option value="Math">Mathematics 📐</option>
+            <option value="Science">Science 🧪</option>
+            <option value="Writing">Writing ✍️</option>
+            <option value="Reading">Reading 📖</option>
+            <option value="General Study">General Study 💡</option>
+          </select>
+        </div>
+
+        <!-- Countdown custom configs -->
+        <div id="countdownConfigs">
+          <div class="form-group">
+            <label for="durationInput">Minutes</label>
+            <input type="number" id="durationInput" class="form-control" value="25" min="1" max="999">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="notesInput">Session Notes (Optional)</label>
+          <textarea id="notesInput" class="form-control" rows="2" placeholder="What are you working on?"></textarea>
+        </div>
+
+        <button id="startBtn" class="btn btn-primary" style="width: 100%; margin-top: 10px;">
+          Start Session
+        </button>
+      </section>
+
+      <!-- History and Sync Log -->
+      <section class="glass-panel sidebar-panel">
+        <h2>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+          Session Logs
+        </h2>
+        <div class="log-list" id="logList">
+          <div style="color: var(--text-secondary); text-align: center; padding: 20px; font-size: 0.9rem;">
+            No sessions logged yet.
+          </div>
+        </div>
+      </section>
+
+      <!-- Elon Musk Quote Card -->
+      <section class="glass-panel sidebar-panel quote-panel">
+        <h2>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 22 12 18 22 22 12 2"></polygon>
+          </svg>
+          Mission Directives
+        </h2>
+        <div id="elonQuote" class="quote-text">"When something is important enough, you do it even if the odds are not in your favor."</div>
+        <div class="quote-author">— Elon Musk</div>
+      </section>
+
+    </aside>
+
+    <!-- Main Large Timer View -->
+    <main class="glass-panel timer-container" id="timerContainer">
+      
+      <!-- Starship / Rocket Indicator -->
+      <div class="rocket-wrapper" id="rocketWrapper">
+        <svg class="rocket-svg" width="60" height="90" viewBox="0 0 24 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Rocket Body -->
+          <path d="M12 2C12 2 17 6 17 12V24H7V12C7 6 12 2 12 2Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+          <!-- Starship Nosecone -->
+          <path d="M12 2C12 2 15 5.5 15 10H9C9 5.5 12 2 12 2Z" fill="#ea580c"/>
+          <!-- Starship Fins -->
+          <path d="M7 20L3 24V26H7V20Z" fill="#ea580c"/>
+          <path d="M17 20L21 24V26H17V20Z" fill="#ea580c"/>
+          <!-- Thruster -->
+          <rect x="9" y="24" width="6" height="2" fill="#475569"/>
+          <!-- Engine Fire Plume -->
+          <path class="rocket-plume" d="M10 26L12 34L14 26H10Z" fill="#f97316"/>
+        </svg>
+      </div>
+
+      <!-- Elon Face-to-Rocket Morph Hologram -->
+      <div class="elon-morph-container" id="elonMorphContainer">
+        <img src="images/elon_face.png" class="elon-morph-element elon-face" id="elonFaceImg" alt="Elon Face">
+        <img src="images/elon_rocket.png" class="elon-morph-element elon-rocket" id="elonRocketImg" alt="Elon Rocket">
+      </div>
+
+      <div class="timer-display-wrapper">
+        <div class="timer-label" id="timerLabel">Focus Duration</div>
+        <div class="timer-digits" id="timerDigits">25:00</div>
+      </div>
+      
+      <!-- Operational Controls -->
+      <div class="timer-controls">
+        <button id="playPauseBtn" class="btn btn-secondary btn-icon" title="Pause">
+          <!-- Play Icon SVG (Default) -->
+          <svg class="play-icon" style="display: none;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          <!-- Pause Icon SVG -->
+          <svg class="pause-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="4" width="4" height="16"></rect>
+            <rect x="14" y="4" width="4" height="16"></rect>
+          </svg>
+        </button>
+        
+        <button id="stopResetBtn" class="btn btn-accent" title="Complete or Reset Session">
+          Finish Session
+        </button>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Settings / Notion Configuration Modal -->
+  <div class="modal-overlay" id="settingsModal">
+    <div class="modal-content glass-panel">
+      <div class="modal-header">
+        <h2 class="modal-title">Notion Connection</h2>
+        <button class="modal-close" id="modalClose">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 20px;">
+          Set up your Notion Integration to automatically sync study durations.
+        </p>
+        
+        <div class="form-group">
+          <label for="notionTokenInput">Integration Token (Secret)</label>
+          <div style="display: flex; gap: 8px;">
+            <input type="password" id="notionTokenInput" class="form-control" placeholder="secret_..." style="flex: 1;">
+            <button id="fetchDbsBtn" class="btn btn-secondary" style="padding: 0 12px; font-size: 0.85rem; height: 46px;" type="button">Fetch</button>
+          </div>
+        </div>
+
+        <div class="form-group" id="dbSelectGroup" style="display: none;">
+          <label for="databaseSelect">Select Shared Database</label>
+          <select id="databaseSelect" class="form-control"></select>
+        </div>
+
+        <div class="form-group">
+          <label for="databaseIdInput">Notion Database ID (Manual)</label>
+          <input type="text" id="databaseIdInput" class="form-control" placeholder="e.g. 8b671a5c6e8346e29ffea123456789ab">
+        </div>
+
+        <div style="background: rgba(255, 255, 255, 0.03); border: 1px dashed var(--border-glass); border-radius: 12px; padding: 15px; font-size: 0.8rem; line-height: 1.4; color: var(--text-secondary); margin-bottom: 20px;">
+          <strong style="color: var(--text-primary); display: block; margin-bottom: 6px;">Required Notion Database columns:</strong>
+          • <strong>Name</strong> (Title)<br>
+          • <strong>Subject</strong> (Select)<br>
+          • <strong>Duration (mins)</strong> (Number)<br>
+          • <strong>Date</strong> (Date)<br>
+          • <strong>Notes</strong> (Rich Text)
+        </div>
+
+        <button id="saveSettingsBtn" class="btn btn-primary" style="width: 100%;">
+          Save Settings & Connect
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <span id="toastIcon"></span>
+    <span id="toastMessage">Logged to Notion!</span>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
